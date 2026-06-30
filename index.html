@@ -1,0 +1,372 @@
+
+<!doctype html>
+<html lang="id">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260630-05-8900874"}');</script><script src="/_sdk/e4192b04afde3ce7.telemetry_sdk.js" integrity="sha512-4eZpyKBd3YJnsIPrIpaBqo7QT5UZ6+KSFXkSu1IQiB7jKM8y67ChRhZ5Yh6JfuOJCbPdISiNcS6nLKZzIMG1uQ=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Maya Jaringan Komputer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background: #0f1729; color: #e2e8f0; }
+    .mono { font-family: 'Space Mono', monospace; }
+    .tab-active { border-bottom: 3px solid #00d4aa; color: #00d4aa; font-weight: 600; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,212,170,0.15); }
+    .terminal-line::before { content: '$ '; color: #00d4aa; }
+    .perf-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 600; }
+    .perf-good { background: rgba(0,212,170,0.15); color: #00d4aa; border: 1px solid rgba(0,212,170,0.4); }
+    .perf-medium { background: rgba(255,140,0,0.15); color: #ff8c00; border: 1px solid rgba(255,140,0,0.4); }
+    .perf-poor { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.4); }
+    .tf-btn { transition: all 0.2s; border-color: #334155; color: #94a3b8; }
+    .tf-btn:hover { border-color: #00d4aa; color: #00d4aa; }
+    .tf-correct { background: rgba(0,212,170,0.3) !important; border-color: #00d4aa !important; color: #00d4aa !important; }
+    .tf-wrong { background: rgba(239,68,68,0.3) !important; border-color: #ef4444 !important; color: #ef4444 !important; }
+    .glow-teal { box-shadow: 0 0 12px rgba(0,212,170,0.3); }
+    .glow-orange { box-shadow: 0 0 12px rgba(255,140,0,0.3); }
+    .glow-purple { box-shadow: 0 0 12px rgba(168,85,247,0.3); }
+  </style>
+  <script src="/_sdk/48bf7c4c70d0d03c.data_sdk.js" type="text/javascript" integrity="sha512-e/yrQJz+prdXXt4yUvxXhl1WBGu3BRkP8X0fipGXI5gqiFClI7wI6K3TQnD7d63vx+BVhwzIvY6r8OrpX7lXJA=="></script>
+  <script src="/_sdk/5d8c692e132d2125.resizing_sdk.js" type="text/javascript" integrity="sha512-/Du3Fqe12kKsCd3BrbaNQEPtMxQi9S5hbJhnTf09AAilpqYsGa4N0rnimSX1Ui4dwNElKlen6VlI+E1n/NEfrA=="></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen" style="background:#0f1729;color:#e2e8f0;">
+  <header class="border-b border-slate-700/50 px-6 py-6 bg-slate-900/80 backdrop-blur">
+   <div class="max-w-6xl mx-auto flex items-center gap-4">
+    <div class="w-12 h-12 rounded-lg bg-teal-900/50 border border-teal-500/30 flex items-center justify-center flex-shrink-0"><i data-lucide="network" class="w-6 h-6 text-teal-400"></i>
+    </div>
+    <div>
+     <h1 data-template-id="page-title" class="canva-text font-bold" style="color:#e2e8f0;font-size:32px;">Lab Maya Jaringan Komputer</h1>
+     <p data-template-id="page-subtitle" class="canva-text text-sm mt-1" style="color:#00d4aa;">Simulasi Interaktif — Model Jaringan &amp; Troubleshooting</p>
+    </div>
+   </div>
+  </header>
+  <nav class="border-b border-slate-700/50 px-6 bg-slate-900/60">
+   <div class="max-w-6xl mx-auto flex gap-6 overflow-x-auto" id="tabs"><button class="tab-btn tab-active py-3 px-1 text-sm font-medium transition" data-tab="models"><i data-lucide="layers" class="w-4 h-4 inline mr-1"></i>Model Jaringan</button> <button class="tab-btn py-3 px-1 text-sm font-medium text-slate-400 hover:text-teal-400 transition" data-tab="simulation"><i data-lucide="send" class="w-4 h-4 inline mr-1"></i>Simulasi Data</button> <button class="tab-btn py-3 px-1 text-sm font-medium text-slate-400 hover:text-teal-400 transition" data-tab="troubleshoot"><i data-lucide="wrench" class="w-4 h-4 inline mr-1"></i>Troubleshooting</button> <button class="tab-btn py-3 px-1 text-sm font-medium text-slate-400 hover:text-teal-400 transition" data-tab="evaluasi"><i data-lucide="clipboard-check" class="w-4 h-4 inline mr-1"></i>Evaluasi</button> <button class="tab-btn py-3 px-1 text-sm font-medium text-slate-400 hover:text-teal-400 transition" data-tab="pengembang"><i data-lucide="user" class="w-4 h-4 inline mr-1"></i>Pengembang</button>
+   </div>
+  </nav>
+  <main class="max-w-6xl mx-auto px-6 py-8"><!-- Tab 1: Model Jaringan -->
+   <section id="panel-models" class="fade-in">
+    <h2 data-template-id="models-heading" class="canva-text font-bold mb-6" style="color:#e2e8f0;font-size:28px;">Model Jaringan Komputer</h2>
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+     <div data-template-id="card-lan" class="canva-card rounded-xl p-5 card-hover transition cursor-pointer border border-teal-500/40 glow-teal" style="background:#1e293b;" onclick="toggleDetail('lan')">
+      <div class="flex items-center gap-2 mb-2">
+       <i data-lucide="monitor" class="w-5 h-5 text-teal-400"></i>
+       <h3 data-template-id="card-lan-title" class="canva-text font-bold" style="color:#00d4aa;font-size:18px;">LAN (Local Area Network)</h3>
+      </div>
+      <p data-template-id="card-lan-desc" class="canva-text text-sm" style="color:#94a3b8;">Jaringan lokal dalam area terbatas seperti gedung atau kampus</p>
+      <div id="detail-lan" class="hidden mt-3 pt-3 border-t border-slate-600 text-sm opacity-80">
+       Jangkauan: 1 gedung/kampus. Kecepatan tinggi (100Mbps-10Gbps). Contoh: Lab komputer sekolah, jaringan kantor.
+      </div>
+     </div>
+     <div data-template-id="card-man" class="canva-card rounded-xl p-5 card-hover transition cursor-pointer border border-orange-500/40 glow-orange" style="background:#1e293b;" onclick="toggleDetail('man')">
+      <div class="flex items-center gap-2 mb-2">
+       <i data-lucide="building" class="w-5 h-5 text-orange-400"></i>
+       <h3 data-template-id="card-man-title" class="canva-text font-bold" style="color:#ff8c00;font-size:18px;">MAN (Metropolitan Area Network)</h3>
+      </div>
+      <p data-template-id="card-man-desc" class="canva-text text-sm" style="color:#94a3b8;">Jaringan yang mencakup area satu kota atau metropolitan</p>
+      <div id="detail-man" class="hidden mt-3 pt-3 border-t border-slate-600 text-sm opacity-80">
+       Jangkauan: 1 kota. Menghubungkan beberapa LAN. Contoh: Jaringan antar kampus universitas.
+      </div>
+     </div>
+     <div data-template-id="card-wan" class="canva-card rounded-xl p-5 card-hover transition cursor-pointer border border-purple-500/40 glow-purple" style="background:#1e293b;" onclick="toggleDetail('wan')">
+      <div class="flex items-center gap-2 mb-2">
+       <i data-lucide="globe" class="w-5 h-5 text-purple-400"></i>
+       <h3 data-template-id="card-wan-title" class="canva-text font-bold" style="color:#a855f7;font-size:18px;">WAN (Wide Area Network)</h3>
+      </div>
+      <p data-template-id="card-wan-desc" class="canva-text text-sm" style="color:#94a3b8;">Jaringan luas yang menghubungkan antar kota hingga antar negara</p>
+      <div id="detail-wan" class="hidden mt-3 pt-3 border-t border-slate-600 text-sm opacity-80">
+       Jangkauan: antar kota/negara. Contoh: Internet, jaringan perusahaan multinasional.
+      </div>
+     </div>
+    </div>
+    <h2 data-template-id="topology-heading" class="canva-text font-bold mb-6" style="color:#e2e8f0;font-size:28px;">Topologi Jaringan</h2>
+    <div class="grid md:grid-cols-4 gap-6">
+     <div class="rounded-xl bg-slate-800/60 border border-slate-600 p-4 text-center cursor-pointer transition hover:border-teal-400 hover:shadow-md" onclick="playSound('click'); showTopoDetails('star')">
+      <svg viewbox="0 0 100 100" class="w-16 h-16 mx-auto mb-2"><circle cx="50" cy="20" r="6" fill="#00d4aa" /><circle cx="20" cy="70" r="6" fill="#00d4aa" /><circle cx="80" cy="70" r="6" fill="#00d4aa" /><circle cx="50" cy="50" r="8" fill="#22d3ee" /><line x1="50" y1="20" x2="50" y2="50" stroke="#00d4aa" stroke-width="1.5" /><line x1="20" y1="70" x2="50" y2="50" stroke="#00d4aa" stroke-width="1.5" /><line x1="80" y1="70" x2="50" y2="50" stroke="#00d4aa" stroke-width="1.5" />
+      </svg>
+      <p class="text-sm font-medium mb-2 text-gray-200">Star</p>
+      <div id="topo-star-perf" class="text-center space-y-1 text-xs"></div>
+     </div>
+     <div class="rounded-xl bg-slate-800/60 border border-slate-600 p-4 text-center cursor-pointer transition hover:border-orange-400 hover:shadow-md" onclick="playSound('click'); showTopoDetails('bus')">
+      <svg viewbox="0 0 100 100" class="w-16 h-16 mx-auto mb-2"><circle cx="20" cy="50" r="6" fill="#ff8c00" /><circle cx="50" cy="50" r="6" fill="#ff8c00" /><circle cx="80" cy="50" r="6" fill="#ff8c00" /><line x1="20" y1="50" x2="80" y2="50" stroke="#ff8c00" stroke-width="1.5" />
+      </svg>
+      <p class="text-sm font-medium mb-2 text-gray-200">Bus</p>
+      <div id="topo-bus-perf" class="text-center space-y-1 text-xs"></div>
+     </div>
+     <div class="rounded-xl bg-slate-800/60 border border-slate-600 p-4 text-center cursor-pointer transition hover:border-yellow-400 hover:shadow-md" onclick="playSound('click'); showTopoDetails('ring')">
+      <svg viewbox="0 0 100 100" class="w-16 h-16 mx-auto mb-2"><circle cx="50" cy="20" r="6" fill="#facc15" /><circle cx="80" cy="50" r="6" fill="#facc15" /><circle cx="65" cy="80" r="6" fill="#facc15" /><circle cx="35" cy="80" r="6" fill="#facc15" /><circle cx="20" cy="50" r="6" fill="#facc15" /><line x1="50" y1="20" x2="80" y2="50" stroke="#facc15" stroke-width="1.5" /><line x1="80" y1="50" x2="65" y2="80" stroke="#facc15" stroke-width="1.5" /><line x1="65" y1="80" x2="35" y2="80" stroke="#facc15" stroke-width="1.5" /><line x1="35" y1="80" x2="20" y2="50" stroke="#facc15" stroke-width="1.5" /><line x1="20" y1="50" x2="50" y2="20" stroke="#facc15" stroke-width="1.5" />
+      </svg>
+      <p class="text-sm font-medium mb-2 text-gray-200">Ring</p>
+      <div id="topo-ring-perf" class="text-center space-y-1 text-xs"></div>
+     </div>
+     <div class="rounded-xl bg-slate-800/60 border border-slate-600 p-4 text-center cursor-pointer transition hover:border-purple-400 hover:shadow-md" onclick="playSound('click'); showTopoDetails('mesh')">
+      <svg viewbox="0 0 100 100" class="w-16 h-16 mx-auto mb-2"><circle cx="25" cy="30" r="6" fill="#a855f7" /><circle cx="75" cy="30" r="6" fill="#a855f7" /><circle cx="25" cy="70" r="6" fill="#a855f7" /><circle cx="75" cy="70" r="6" fill="#a855f7" /><line x1="25" y1="30" x2="75" y2="30" stroke="#a855f7" stroke-width="1.5" /><line x1="25" y1="70" x2="75" y2="70" stroke="#a855f7" stroke-width="1.5" /><line x1="25" y1="30" x2="25" y2="70" stroke="#a855f7" stroke-width="1.5" /><line x1="75" y1="30" x2="75" y2="70" stroke="#a855f7" stroke-width="1.5" /><line x1="25" y1="30" x2="75" y2="70" stroke="#a855f7" stroke-width="1.5" /><line x1="75" y1="30" x2="25" y2="70" stroke="#a855f7" stroke-width="1.5" />
+      </svg>
+      <p class="text-sm font-medium mb-2 text-gray-200">Mesh</p>
+      <div id="topo-mesh-perf" class="text-center space-y-1 text-xs"></div>
+     </div>
+    </div>
+   </section><!-- Tab 2: Simulasi -->
+   <section id="panel-simulation" class="hidden fade-in">
+    <h2 data-template-id="sim-heading" class="canva-text font-bold mb-6" style="color:#e2e8f0;font-size:28px;">Simulasi Pengiriman Data</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+     <div class="md:col-span-2 rounded-xl bg-slate-800/60 border border-slate-600 p-6 relative shadow-sm" style="min-height:320px" id="network-canvas">
+      <div class="absolute" style="left:10%;top:20%">
+       <div class="w-14 h-14 rounded-lg bg-slate-900 border border-teal-500/50 flex items-center justify-center shadow-sm">
+        <i data-lucide="monitor" class="w-6 h-6 text-teal-400"></i>
+       </div>
+       <p class="text-xs text-center mt-1 mono text-gray-400">PC1<br><span class="text-[10px] opacity-60">192.168.1.10</span></p>
+      </div>
+      <div class="absolute" style="left:10%;top:60%">
+       <div class="w-14 h-14 rounded-lg bg-slate-900 border border-teal-500/50 flex items-center justify-center shadow-sm">
+        <i data-lucide="monitor" class="w-6 h-6 text-teal-400"></i>
+       </div>
+       <p class="text-xs text-center mt-1 mono text-gray-400">PC2<br><span class="text-[10px] opacity-60">192.168.1.11</span></p>
+      </div>
+      <div class="absolute" style="left:45%;top:40%">
+       <div class="w-14 h-14 rounded-lg bg-slate-900 border border-cyan-400/50 flex items-center justify-center shadow-sm">
+        <i data-lucide="git-branch" class="w-6 h-6 text-cyan-400"></i>
+       </div>
+       <p class="text-xs text-center mt-1 mono text-gray-400">Switch</p>
+      </div>
+      <div class="absolute" style="left:70%;top:25%">
+       <div class="w-14 h-14 rounded-lg bg-slate-900 border border-orange-400/50 flex items-center justify-center shadow-sm">
+        <i data-lucide="wifi" class="w-6 h-6 text-orange-400"></i>
+       </div>
+       <p class="text-xs text-center mt-1 mono text-gray-400">Router<br><span class="text-[10px] opacity-60">192.168.1.1</span></p>
+      </div>
+      <div class="absolute" style="left:70%;top:65%">
+       <div class="w-14 h-14 rounded-lg bg-slate-900 border border-purple-400/50 flex items-center justify-center shadow-sm">
+        <i data-lucide="server" class="w-6 h-6 text-purple-400"></i>
+       </div>
+       <p class="text-xs text-center mt-1 mono text-gray-400">Server<br><span class="text-[10px] opacity-60">10.0.0.5</span></p>
+      </div>
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index:0"><line x1="17%" y1="27%" x2="48%" y2="47%" stroke="#00d4aa" stroke-width="2" opacity="0.4" /> <line x1="17%" y1="67%" x2="48%" y2="47%" stroke="#00d4aa" stroke-width="2" opacity="0.4" /> <line x1="52%" y1="47%" x2="73%" y2="32%" stroke="#22d3ee" stroke-width="2" opacity="0.4" /> <line x1="73%" y1="32%" x2="73%" y2="72%" stroke="#a855f7" stroke-width="2" opacity="0.4" />
+      </svg>
+     </div>
+     <div>
+      <div class="rounded-xl bg-slate-800/60 border border-slate-600 p-4 mb-4 shadow-sm"><label class="text-xs font-medium text-teal-400 block mb-1" for="src-select">Sumber</label> <select id="src-select" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-sm text-gray-200"><option value="PC1">PC1 (192.168.1.10)</option><option value="PC2">PC2 (192.168.1.11)</option></select> <label class="text-xs font-medium text-teal-400 block mb-1 mt-3" for="dst-select">Tujuan</label> <select id="dst-select" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-sm text-gray-200"><option value="Server">Server (10.0.0.5)</option><option value="PC2">PC2 (192.168.1.11)</option><option value="PC1">PC1 (192.168.1.10)</option></select> <button data-template-id="send-btn" class="canva-button w-full mt-4 py-2 rounded-lg font-medium text-sm transition hover:opacity-90" style="background:#00d4aa;color:#022c22;" onclick="simulateSend()">Kirim Data</button>
+      </div>
+      <div id="sim-log" class="rounded-xl bg-slate-950 border border-slate-700 p-4 mono text-xs max-h-48 overflow-y-auto">
+       <p class="opacity-50 text-gray-500">// Log pengiriman data...</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Tab 3: Troubleshooting -->
+   <section id="panel-troubleshoot" class="hidden fade-in">
+    <h2 data-template-id="trouble-heading" class="canva-text font-bold mb-6" style="color:#e2e8f0;font-size:28px;">Troubleshooting Jaringan</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+     <div class="rounded-xl bg-slate-800/60 border border-slate-600 p-5 shadow-sm">
+      <div id="scenario-box">
+       <div class="flex items-center gap-2 mb-3"><span class="px-2 py-0.5 bg-orange-900/40 text-orange-400 text-xs rounded-full font-medium" id="scenario-tag">Skenario 1</span>
+       </div>
+       <p class="text-sm mb-4 text-gray-300" id="scenario-text"></p>
+       <div id="choices" class="space-y-2"></div>
+      </div>
+      <div id="scenario-result" class="hidden mt-4 p-3 rounded-lg text-sm"></div><button class="mt-4 text-sm text-teal-400 hover:underline hidden" id="next-scenario-btn" onclick="nextScenario()">Skenario Berikutnya →</button>
+     </div>
+     <div class="rounded-xl bg-slate-950 border border-slate-700 p-5 mono text-xs">
+      <p class="text-teal-400 mb-2">Terminal Diagnostik</p>
+      <div id="terminal" class="space-y-1 max-h-64 overflow-y-auto">
+       <p class="terminal-line opacity-60 text-gray-400">ping 10.0.0.5</p>
+       <p class="text-red-400">Request timed out.</p>
+       <p class="terminal-line opacity-60 text-gray-400">ipconfig</p>
+       <p class="text-gray-500">IP: 192.168.1.10 | Subnet: 255.255.255.0 | Gateway: 192.168.1.1</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Tab 4: Evaluasi -->
+   <section id="panel-evaluasi" class="hidden fade-in">
+    <h2 data-template-id="evaluasi-heading" class="canva-text font-bold mb-8" style="color:#e2e8f0;font-size:28px;">Evaluasi Pemahaman</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+     <div class="rounded-xl bg-slate-800/60 border border-slate-600 p-5 shadow-sm">
+      <h3 data-template-id="quiz1-title" class="canva-text font-bold mb-4" style="color:#e2e8f0;font-size:18px;">Kuis Benar / Salah</h3>
+      <div id="quiz1-container"></div>
+      <div id="quiz1-result" class="hidden mt-4 p-4 rounded-lg text-center"></div><button id="quiz1-submit" class="w-full mt-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium text-sm transition" onclick="submitTFQuiz()">Lihat Nilai</button>
+     </div>
+     <div class="rounded-xl bg-slate-800/60 border border-slate-600 p-5 shadow-sm">
+      <h3 data-template-id="quiz2-title" class="canva-text font-bold mb-4" style="color:#e2e8f0;font-size:18px;">Isi Titik-Titik</h3>
+      <div id="quiz2-container"></div>
+      <div id="quiz2-result" class="hidden mt-4 p-4 rounded-lg text-center"></div><button id="quiz2-submit" class="w-full mt-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium text-sm transition" onclick="submitBlankQuiz()">Lihat Nilai</button>
+     </div>
+    </div>
+   </section><!-- Tab 5: Pengembang -->
+   <section id="panel-pengembang" class="hidden fade-in">
+    <h2 data-template-id="pengembang-heading" class="canva-text font-bold mb-12 text-center" style="color:#e2e8f0;font-size:28px;">Pengembang</h2>
+    <div class="flex justify-center">
+     <div class="w-full max-w-2xl rounded-2xl overflow-hidden border border-slate-600 bg-slate-800/60 shadow-md">
+      <div class="px-8 py-12 flex flex-col items-center text-center">
+       <div class="w-48 h-48 rounded-full bg-slate-700 border-4 border-slate-800 mb-6 shadow-lg flex-shrink-0 overflow-hidden">
+        <img src="assets/img/dini.png"data-template-id="dev-profile-photo" class="canva-image w-full h-full object-cover" loading="lazy">
+       </div>
+       <h2 data-template-id="dev-name" class="canva-text font-bold" style="color:#e2e8f0;font-size:28px;">Mardini, S. Kom, M. Pd</h2>
+       <p data-template-id="dev-role" class="canva-text mt-2" style="color:#00d4aa;font-size:16px;font-weight:600;">Guru Informatika —SMAN 1 TARAKAN</p>
+       <p data-template-id="dev-desc" class="canva-text mt-6 leading-relaxed max-w-lg" style="color:#94a3b8;font-size:15px;">Pengembang Lab Maya Jaringan Komputer ini. Dibuat sebagai media pembelajaran interaktif untuk membantu siswa memahami konsep jaringan komputer secara visual dan menyenangkan.</p>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="border-t border-slate-700/50 mt-12 px-6 py-6 bg-slate-900/60">
+   <div class="max-w-6xl mx-auto text-center">
+    <p data-template-id="global-footer" class="canva-text text-xs" style="color:#64748b;">© 2026 Lab Maya Jaringan Komputer — Dibuat dengan ❤️ untuk pendidik</p>
+   </div>
+  </footer>
+  <script src="/_sdk/c94a279e896d0a23.editing_sdk.js" integrity="sha512-uhzUP50YzTVKO+Zk7rEhhvjMMNFy592eHXVEXciJzhLpIQxrlwzWv/DQvyYWQ+AKpYwxxCvjgWkVa5LTga2NWg=="></script>
+  <script>
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    function playSound(type) {
+      try {
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const env = audioContext.createGain();
+        env.connect(audioContext.destination); osc.connect(env);
+        env.gain.setValueAtTime(0.2, now);
+        if (type === 'click') { osc.frequency.setValueAtTime(600, now); osc.frequency.exponentialRampToValueAtTime(300, now+0.12); osc.type='sine'; env.gain.exponentialRampToValueAtTime(0.01, now+0.12); osc.start(now); osc.stop(now+0.12); }
+        else if (type === 'success') { osc.frequency.setValueAtTime(523, now); osc.frequency.setValueAtTime(659, now+0.1); osc.frequency.setValueAtTime(784, now+0.2); osc.type='triangle'; env.gain.exponentialRampToValueAtTime(0.01, now+0.35); osc.start(now); osc.stop(now+0.35); }
+        else if (type === 'error') { osc.frequency.setValueAtTime(300, now); osc.frequency.setValueAtTime(200, now+0.15); osc.type='sawtooth'; env.gain.setValueAtTime(0.15, now); env.gain.exponentialRampToValueAtTime(0.01, now+0.3); osc.start(now); osc.stop(now+0.3); }
+        else if (type === 'data') { osc.frequency.setValueAtTime(400, now); osc.frequency.exponentialRampToValueAtTime(500, now+0.1); osc.type='square'; env.gain.setValueAtTime(0.1, now); env.gain.exponentialRampToValueAtTime(0.01, now+0.15); osc.start(now); osc.stop(now+0.15); }
+      } catch(e) {}
+    }
+
+    const topologyData = {
+      star:{bandwidth:'Sangat Tinggi',latency:'Rendah',reliability:'Baik',scalability:'Mudah',collision:'Rendah'},
+      bus:{bandwidth:'Sedang',latency:'Sedang',reliability:'Sedang',scalability:'Terbatas',collision:'Tinggi'},
+      ring:{bandwidth:'Tinggi',latency:'Tinggi',reliability:'Sangat Baik',scalability:'Terbatas',collision:'Rendah'},
+      mesh:{bandwidth:'Sangat Tinggi',latency:'Rendah',reliability:'Sangat Baik',scalability:'Sulit',collision:'Rendah'}
+    };
+    function getRatingClass(metric,value){const good=['Sangat Tinggi','Sangat Baik','Rendah','Mudah'];const med=['Tinggi','Sedang','Baik','Terbatas'];if(good.includes(value))return'perf-good';if(med.includes(value))return'perf-medium';return'perf-poor';}
+    function showTopoDetails(topo){const data=topologyData[topo];const labels={bandwidth:'Bandwidth',latency:'Latensi',reliability:'Keandalan',scalability:'Skalabilitas',collision:'Tabrakan'};const html=Object.keys(data).map(k=>`<div class="text-xs"><span class="text-gray-400">${labels[k]}:</span> <span class="perf-badge ${getRatingClass(k,data[k])}">${data[k]}</span></div>`).join('');Object.keys(topologyData).forEach(t=>{document.getElementById(`topo-${t}-perf`).innerHTML=t===topo?html:'';});}
+
+    document.querySelectorAll('.tab-btn').forEach(btn=>{btn.addEventListener('click',()=>{playSound('click');document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('tab-active');b.classList.add('text-slate-400');});btn.classList.add('tab-active');btn.classList.remove('text-slate-400');document.querySelectorAll('[id^="panel-"]').forEach(p=>p.classList.add('hidden'));document.getElementById('panel-'+btn.dataset.tab).classList.remove('hidden');});});
+
+    function toggleDetail(id){playSound('click');document.getElementById('detail-'+id).classList.toggle('hidden');}
+
+    function simulateSend(){playSound('data');const src=document.getElementById('src-select').value;const dst=document.getElementById('dst-select').value;if(src===dst)return;const log=document.getElementById('sim-log');const steps=[`[${src}] Membuat paket data...`,`[${src}] Enkapsulasi: Data → Segment → Packet → Frame`,`[Switch] Menerima frame, cek MAC table...`,`[Switch] Forward ke port tujuan`,dst==='Server'?`[Router] Routing packet ke subnet 10.0.0.0/24`:null,`[${dst}] Dekapsulasi: Frame → Packet → Segment → Data`,`[${dst}] ✓ Data diterima!`].filter(Boolean);log.innerHTML='';steps.forEach((step,i)=>{setTimeout(()=>{const p=document.createElement('p');p.textContent=step;p.className=step.includes('✓')?'text-teal-400':'text-gray-400';log.appendChild(p);log.scrollTop=log.scrollHeight;if(step.includes('✓'))playSound('success');},i*700);});}
+
+    const scenarios=[{text:'PC1 tidak bisa ping ke Server (10.0.0.5). Koneksi ke Switch normal. Router lampu indikator menyala hijau.',choices:['Cek kabel PC1-Switch','Cek konfigurasi routing di Router','Restart PC1','Ganti Switch'],answer:1,explanation:'Koneksi ke Switch normal berarti kabel fisik OK. Masalah ada di routing antara subnet yang berbeda.'},{text:'PC2 tidak bisa akses internet. PC1 bisa akses internet dengan normal. Keduanya terhubung ke Switch yang sama.',choices:['Ganti Router','Cek IP configuration PC2','Restart Switch','Hubungi ISP'],answer:1,explanation:'PC1 bisa akses = Router & internet OK. Masalah spesifik di PC2, kemungkinan IP/Gateway/DNS salah.'},{text:'Semua PC di jaringan tiba-tiba tidak bisa saling berkomunikasi. Lampu Switch mati.',choices:['Cek kabel listrik/power Switch','Konfigurasi ulang IP semua PC','Ganti semua kabel UTP','Restart Router'],answer:0,explanation:'Switch mati = tidak ada komunikasi antar PC di LAN. Cek power supply Switch terlebih dahulu.'}];
+    let currentScenario=0;
+    function loadScenario(){const s=scenarios[currentScenario];document.getElementById('scenario-tag').textContent=`Skenario ${currentScenario+1}`;document.getElementById('scenario-text').textContent=s.text;const el=document.getElementById('choices');el.innerHTML='';s.choices.forEach((c,i)=>{const btn=document.createElement('button');btn.className='w-full text-left px-3 py-2 rounded-lg bg-slate-900 border border-slate-600 text-sm hover:border-teal-400 transition text-gray-300';btn.textContent=c;btn.onclick=()=>checkAnswer(i);el.appendChild(btn);});document.getElementById('scenario-result').classList.add('hidden');document.getElementById('next-scenario-btn').classList.add('hidden');}
+    function checkAnswer(idx){const s=scenarios[currentScenario];const r=document.getElementById('scenario-result');r.classList.remove('hidden');if(idx===s.answer){r.className='mt-4 p-3 rounded-lg text-sm bg-teal-900/30 border border-teal-500/50 text-teal-300';r.textContent='✓ Benar! '+s.explanation;playSound('success');}else{r.className='mt-4 p-3 rounded-lg text-sm bg-red-900/30 border border-red-500/50 text-red-300';r.textContent='✗ Kurang tepat. '+s.explanation;playSound('error');}if(currentScenario<scenarios.length-1)document.getElementById('next-scenario-btn').classList.remove('hidden');}
+    function nextScenario(){playSound('click');currentScenario++;loadScenario();}
+    loadScenario();
+
+    const tfQuestions=[
+      {statement:'LAN adalah jaringan yang mencakup area satu kota.',answer:false},
+      {statement:'Router berfungsi menghubungkan jaringan dengan subnet berbeda.',answer:true},
+      {statement:'Topologi Star memiliki satu titik pusat (hub/switch).',answer:true},
+      {statement:'WAN memiliki jangkauan lebih kecil dari MAN.',answer:false},
+      {statement:'Switch bekerja di Layer 2 (Data Link) pada model OSI.',answer:true},
+    ];
+    let tfAnswers={};
+
+    function loadTFQuiz(){
+      const container=document.getElementById('quiz1-container');
+      tfAnswers={};
+      container.innerHTML=tfQuestions.map((q,i)=>`
+        <div class="mb-3 p-3 rounded-lg bg-slate-900 border border-slate-600">
+          <p class="text-sm mb-2 text-gray-300">${i+1}. ${q.statement}</p>
+          <div class="flex gap-2">
+            <button class="tf-btn flex-1 py-1.5 rounded border text-sm font-medium transition" onclick="selectTF(${i},true,this)">Benar</button>
+            <button class="tf-btn flex-1 py-1.5 rounded border text-sm font-medium transition" onclick="selectTF(${i},false,this)">Salah</button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('quiz1-result').classList.add('hidden');
+      document.getElementById('quiz1-submit').textContent='Lihat Nilai';
+      document.getElementById('quiz1-submit').onclick=submitTFQuiz;
+    }
+
+    function selectTF(idx,val,btn){
+      tfAnswers[idx]=val;
+      const parent=btn.parentElement;
+      parent.querySelectorAll('button').forEach(b=>{b.classList.remove('border-teal-400','text-teal-400','bg-teal-900/30');});
+      btn.classList.add('border-teal-400','text-teal-400','bg-teal-900/30');
+      if(val===tfQuestions[idx].answer){playSound('success');}else{playSound('error');}
+    }
+
+    function submitTFQuiz(){
+      let score=0;
+      tfQuestions.forEach((q,i)=>{if(tfAnswers[i]===q.answer)score++;});
+      const pct=Math.round((score/tfQuestions.length)*100);
+      const result=document.getElementById('quiz1-result');result.classList.remove('hidden');
+      if(pct>=80){result.className='mt-4 p-4 rounded-lg text-center bg-teal-900/30 border border-teal-500/50 text-teal-300';result.innerHTML=`<p class="text-2xl font-bold">${pct}</p><p class="text-sm">Nilai: ${score}/${tfQuestions.length} — Luar biasa! 🎉</p>`;playSound('success');}
+      else if(pct>=60){result.className='mt-4 p-4 rounded-lg text-center bg-orange-900/30 border border-orange-500/50 text-orange-300';result.innerHTML=`<p class="text-2xl font-bold">${pct}</p><p class="text-sm">Nilai: ${score}/${tfQuestions.length} — Cukup baik! 👍</p>`;playSound('click');}
+      else{result.className='mt-4 p-4 rounded-lg text-center bg-red-900/30 border border-red-500/50 text-red-300';result.innerHTML=`<p class="text-2xl font-bold">${pct}</p><p class="text-sm">Nilai: ${score}/${tfQuestions.length} — Perlu belajar lagi! 📚</p>`;playSound('error');}
+      document.getElementById('quiz1-submit').textContent='Ulangi Kuis';
+      document.getElementById('quiz1-submit').onclick=loadTFQuiz;
+    }
+
+    const blankQuestions=[
+      {text:'LAN adalah singkatan dari _____ Area Network.',answer:'local',hint:'L...'},
+      {text:'Perangkat yang menghubungkan jaringan berbeda subnet disebut _____.',answer:'router',hint:'R...'},
+      {text:'Switch bekerja di Layer _____ pada model OSI.',answer:'2',hint:'Angka'},
+      {text:'WAN adalah singkatan dari _____ Area Network.',answer:'wide',hint:'W...'},
+      {text:'Topologi yang memiliki satu titik pusat adalah topologi _____.',answer:'star',hint:'S...'},
+      {text:'Protokol yang digunakan untuk mengecek konektivitas jaringan adalah _____.',answer:'ping',hint:'P...'},
+      {text:'MAN mencakup area seluas satu _____.',answer:'kota',hint:'K...'},
+      {text:'Proses membungkus data dari layer atas ke bawah disebut _____.',answer:'enkapsulasi',hint:'E...'},
+    ];
+    let blankTimer=null;
+    let blankTimeLeft=240;
+
+    function loadBlankQuiz(){
+      blankTimeLeft=240;
+      if(blankTimer)clearInterval(blankTimer);
+      const container=document.getElementById('quiz2-container');
+      container.innerHTML=`
+        <div class="mb-4 p-3 rounded-lg bg-slate-900 border border-cyan-500/40 flex items-center justify-between">
+          <span class="text-sm text-cyan-400 font-medium">⏱️ Waktu Tersisa</span>
+          <span id="blank-timer" class="text-lg font-bold text-cyan-400">4:00</span>
+        </div>
+        <div id="blank-questions">${blankQuestions.map((q,i)=>`
+          <div class="mb-3 p-3 rounded-lg bg-slate-900 border border-slate-600">
+            <p class="text-sm mb-2 text-gray-300">${i+1}. ${q.text}</p>
+            <input type="text" id="blank-${i}" placeholder="${q.hint}" class="w-full bg-slate-950 border border-slate-600 rounded px-3 py-2 text-sm text-gray-200 focus:border-teal-400 focus:outline-none transition">
+          </div>
+        `).join('')}</div>
+      `;
+      blankTimer=setInterval(()=>{
+        blankTimeLeft--;
+        const m=Math.floor(blankTimeLeft/60);const s=blankTimeLeft%60;
+        const el=document.getElementById('blank-timer');
+        if(el)el.textContent=`${m}:${s.toString().padStart(2,'0')}`;
+        if(blankTimeLeft<=60&&el)el.classList.add('text-orange-400','animate-pulse');
+        if(blankTimeLeft<=0){clearInterval(blankTimer);submitBlankQuiz();}
+      },1000);
+      document.getElementById('quiz2-result').classList.add('hidden');
+      document.getElementById('quiz2-submit').textContent='Lihat Nilai';
+      document.getElementById('quiz2-submit').onclick=submitBlankQuiz;
+    }
+
+    function submitBlankQuiz(){
+      if(blankTimer)clearInterval(blankTimer);
+      let score=0;
+      let feedback=[];
+      blankQuestions.forEach((q,i)=>{
+        const input=document.getElementById('blank-'+i);
+        const val=(input?input.value:'').trim().toLowerCase();
+        if(val===q.answer.toLowerCase()){score++;feedback.push({correct:true,text:`${i+1}. ✓ Benar!`});}
+        else{feedback.push({correct:false,text:`${i+1}. ✗ Anda: "${val||'-'}" | Jawaban: ${q.answer}`});}
+      });
+      const pct=Math.round((score/blankQuestions.length)*100);
+      const result=document.getElementById('quiz2-result');result.classList.remove('hidden');
+      let feedbackHtml=feedback.map(f=>`<p class="text-xs mb-1 ${f.correct?'text-teal-300':'text-orange-300'}">${f.text}</p>`).join('');
+      if(pct>=80){result.className='mt-4 p-4 rounded-lg text-center bg-teal-900/30 border border-teal-500/50 text-teal-300';result.innerHTML=`<p class="text-2xl font-bold">${pct}%</p><p class="text-sm mb-3">Nilai: ${score}/${blankQuestions.length} — Luar biasa! 🎉</p><div class="text-left">${feedbackHtml}</div>`;playSound('success');}
+      else if(pct>=60){result.className='mt-4 p-4 rounded-lg text-center bg-orange-900/30 border border-orange-500/50 text-orange-300';result.innerHTML=`<p class="text-2xl font-bold">${pct}%</p><p class="text-sm mb-3">Nilai: ${score}/${blankQuestions.length} — Cukup baik! 👍</p><div class="text-left">${feedbackHtml}</div>`;playSound('click');}
+      else{result.className='mt-4 p-4 rounded-lg text-center bg-red-900/30 border border-red-500/50 text-red-300';result.innerHTML=`<p class="text-2xl font-bold">${pct}%</p><p class="text-sm mb-3">Nilai: ${score}/${blankQuestions.length} — Perlu belajar lagi! 📚</p><div class="text-left">${feedbackHtml}</div>`;playSound('error');}
+      document.getElementById('quiz2-submit').textContent='Ulangi Kuis';
+      document.getElementById('quiz2-submit').onclick=loadBlankQuiz;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      ['star','bus','ring','mesh'].forEach(t=>{const badges={star:'<span class="perf-badge perf-good">Optimal</span>',bus:'<span class="perf-badge perf-medium">Dasar</span>',ring:'<span class="perf-badge perf-medium">Stabil</span>',mesh:'<span class="perf-badge perf-good">Premium</span>'};document.getElementById(`topo-${t}-perf`).innerHTML=`<div class="text-xs">${badges[t]}</div>`;});
+      loadTFQuiz();
+      loadBlankQuiz();
+    });
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a13ce90117008592',t:'MTc4MjgxOTc3My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
